@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viraj Pansuriya | QA Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #111118;
+            --surface2: #18181f;
+            --border: rgba(255,255,255,0.07);
+            --accent: #00e5ff;
+            --accent2: #7c3aed;
+            --accent3: #f59e0b;
+            --text: #e8e8f0;
+            --text-dim: #6b6b80;
+            --text-mid: #a0a0b8;
+            --green: #22c55e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* CUSTOM CURSOR */
+        .cursor {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.05s, width 0.2s, height 0.2s, opacity 0.2s;
+            mix-blend-mode: screen;
+        }
+
+        .cursor-ring {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid rgba(0, 229, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.12s ease, width 0.2s, height 0.2s;
+        }
+
+        .cursor.hovered { width: 20px; height: 20px; }
+        .cursor-ring.hovered { width: 52px; height: 52px; border-color: var(--accent); }
+
+        /* NOISE OVERLAY */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9000;
+            opacity: 0.3;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+        }
+
+        .logo span { color: var(--text-dim); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            text-decoration: none;
+            color: var(--text-dim);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--green);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8rem 5% 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.07) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .hero-glow-2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.06) 0%, transparent 70%);
+            top: 20%;
+            right: 10%;
+            pointer-events: none;
+        }
+
+        .hero-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.2s forwards;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hero-label::before {
+            content: '';
+            display: inline-block;
+            width: 30px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            font-weight: 800;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.4s forwards;
+        }
+
+        .hero h1 .name-line { display: block; }
+
+        .hero h1 .highlight {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(0, 229, 255, 0.6);
+            position: relative;
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-mid);
+            max-width: 500px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.6s forwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.8s forwards;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #000;
+            padding: 0.85rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: white;
+            transform: translateX(-100%);
+            transition: transform 0.3s;
+        }
+
+        .btn-primary:hover::before { transform: translateX(0); }
+        .btn-primary span { position: relative; z-index: 1; }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--border);
+            color: var(--text-mid);
+            padding: 0.85rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .hero-stats {
+            position: absolute;
+            right: 5%;
+            bottom: 12%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            opacity: 0;
+            animation: fadeLeft 0.8s 1s forwards;
+        }
+
+        .stat-item {
+            text-align: right;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: fadeIn 1s 1.5s forwards;
+        }
+
+        .scroll-indicator span {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            animation: scroll-anim 2s infinite;
+        }
+
+        @keyframes scroll-anim {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            51% { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 6rem 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+            margin-left: 1rem;
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            color: var(--text-mid);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .about-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+        }
+
+        .about-card-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-row:last-child { border-bottom: none; }
+
+        .info-key {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            letter-spacing: 0.05em;
+        }
+
+        .info-val {
+            font-size: 0.9rem;
+            color: var(--text);
+            text-align: right;
+        }
+
+        .badge-available {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--green);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* SKILLS */
+        .skills-section { background: var(--surface); }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .skill-card-icon {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .skill-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--text);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .stag {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--text-mid);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.68rem;
+            padding: 0.3rem 0.65rem;
+            border-radius: 3px;
+            letter-spacing: 0.03em;
+            transition: all 0.2s;
+        }
+
+        .stag:hover {
+            background: rgba(0, 229, 255, 0.08);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .skill-card-accent {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at bottom right, rgba(0, 229, 255, 0.05), transparent 70%);
+        }
+
+        /* EXPERIENCE */
+        .exp-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .exp-item:hover { border-color: rgba(0, 229, 255, 0.2); }
+
+        .exp-header {
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s;
+        }
+
+        .exp-header:hover { background: rgba(255, 255, 255, 0.02); }
+
+        .exp-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .exp-company {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+        }
+
+        .exp-meta {
+            text-align: right;
+        }
+
+        .exp-date {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-badge {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 3px;
+            letter-spacing: 0.05em;
+        }
+
+        .exp-toggle {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dim);
+            font-size: 1rem;
+            transition: all 0.3s;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+
+        .exp-item.open .exp-toggle {
+            transform: rotate(45deg);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .exp-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .exp-body.open { max-height: 1200px; }
+
+        .project-block {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-block:last-child { border-bottom: none; }
+
+        .proj-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .proj-link {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            color: var(--accent);
+            padding: 0.15rem 0.5rem;
+            border-radius: 3px;
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            transition: all 0.2s;
+        }
+
+        .proj-link:hover { background: rgba(0, 229, 255, 0.15); }
+
+        .proj-desc {
+            font-size: 0.88rem;
+            color: var(--text-dim);
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .proj-points {
+            list-style: none;
+            margin-bottom: 0.75rem;
+        }
+
+        .proj-points li {
+            font-size: 0.88rem;
+            color: var(--text-mid);
+            padding: 0.2rem 0 0.2rem 1.2rem;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .proj-points li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 0.75rem;
+        }
+
+        .proj-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .ptag {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 2px;
+            letter-spacing: 0.03em;
+        }
+
+        /* EDUCATION */
+        .edu-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .edu-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--accent), var(--accent2));
+        }
+
+        .edu-degree {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .edu-uni {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+        }
+
+        .edu-right { text-align: right; flex-shrink: 0; }
+
+        .edu-date {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            margin-bottom: 0.5rem;
+        }
+
+        .cgpa-badge {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: var(--accent3);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+        }
+
+        /* CONTACT */
+        .contact-section {
+            background: var(--surface);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-intro h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .contact-intro p {
+            font-size: 1rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-link-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 1.5rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.3s;
+            group: true;
+        }
+
+        .contact-link-item:hover {
+            border-color: var(--accent);
+            transform: translateX(6px);
+        }
+
+        .contact-icon {
+            width: 38px;
+            height: 38px;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-info-key {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.1rem;
+        }
+
+        .contact-info-val {
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .contact-link-item:hover .contact-info-val { color: var(--accent); }
+
+        /* FOOTER */
+        footer {
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .footer-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeLeft {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* PROGRESS BAR */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            z-index: 10000;
+            transition: width 0.1s;
+        }
+
+        /* MOBILE NAV */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background: var(--text);
+            transition: all 0.3s;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .skills-container { grid-template-columns: 1fr 1fr; }
+            .hero-stats { display: none; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-status { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .skills-container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.8rem; }
+            footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 15, 0.97);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-menu.open { transform: translateX(0); }
+
+        .mobile-menu a {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .mobile-menu a:hover { color: var(--accent); }
+
+        .close-menu {
+            position: absolute;
+            top: 1.2rem;
+            right: 5%;
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-family: 'Space Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" onclick="closeMobileMenu()">[✕]</span>
+        <a href="#about" onclick="closeMobileMenu()">About</a>
+        <a href="#skills" onclick="closeMobileMenu()">Skills</a>
+        <a href="#experience" onclick="closeMobileMenu()">Experience</a>
+        <a href="#education" onclick="closeMobileMenu()">Education</a>
+        <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="logo">VP<span>.</span>portfolio</div>
+        <ul class="nav-links">
+            <li><a href="#about">about</a></li>
+            <li><a href="#skills">skills</a></li>
+            <li><a href="#experience">experience</a></li>
+            <li><a href="#education">education</a></li>
+            <li><a href="#contact">contact</a></li>
+        </ul>
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            available for work
+        </div>
+        <div class="hamburger" onclick="openMobileMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-grid-bg"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-glow-2"></div>
+
+        <div class="hero-label">QA Engineer · Ahmedabad, Gujarat</div>
+        <h1>
+            <span class="name-line">Viraj</span>
+            <span class="name-line highlight">Pansuriya</span>
+        </h1>
+        <p class="hero-desc">
+            Automation & Manual Testing Specialist. Building robust testing frameworks and ensuring software quality at every layer — from API to mobile.
+        </p>
+        <div class="hero-cta">
+            <a href="#contact" class="btn-primary"><span>Get in touch</span></a>
+            <a href="#experience" class="btn-outline">View work</a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-num">3+</div>
+                <div class="stat-label">Projects</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">B.Tech</div>
+                <div class="stat-label">Computer Science</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">7.17</div>
+                <div class="stat-label">CGPA</div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+        <div class="section-header reveal">
+            <span class="section-num">01</span>
+            <h2 class="section-title">About Me</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p>
+                    Quality-focused QA Engineer based in <strong>Ahmedabad, Gujarat</strong>. I specialize in end-to-end manual testing, test automation, and validating complex enterprise workflows.
+                </p>
+                <p>
+                    My expertise spans <strong>Supply Chain Automation</strong>, ensuring data integrity and security, as well as web and mobile applications involving <strong>payment gateways (Razorpay)</strong> and <strong>AI features</strong>.
+                </p>
+                <p>
+                    I'm passionate about building robust testing frameworks using <strong>TestKnot</strong> and ensuring reliability through rigorous API and integration testing.
+                </p>
+            </div>
+            <div class="about-card reveal">
+                <div class="about-card-title">// quick.info</div>
+                <div class="info-row">
+                    <span class="info-key">ROLE</span>
+                    <span class="info-val">Associate QA Engineer</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">COMPANY</span>
+                    <span class="info-val">Synoverge Technologies</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">LOCATION</span>
+                    <span class="info-val">Ahmedabad, Gujarat</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">EDUCATION</span>
+                    <span class="info-val">B.Tech — CSE</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">STATUS</span>
+                    <span class="info-val"><span class="badge-available">available</span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <div class="skills-section">
+        <section class="section" id="skills">
+            <div class="section-header reveal">
+                <span class="section-num">02</span>
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-container">
+                <div class="skill-card reveal">
+                    <span class="skill-card-icon">🧪</span>
+                    <h3>Testing Core</h3>
+                    <div class="skill-tags">
+                        <span class="stag">Manual Testing</span>
+                        <span class="stag">Automation Testing</span>
+                        <span class="stag">API Testing</span>
+                        <span class="stag">Mobile Testing</span>
+                        <span class="stag">iOS & Android</span>
+                        <span class="stag">Agile / Scrum</span>
+                        <span class="stag">Regression Testing</span>
+                    </div>
+                    <div class="skill-card-accent"></div>
+                </div>
+                <div class="skill-card reveal">
+                    <span class="skill-card-icon">🛠</span>
+                    <h3>Tools & Integrations</h3>
+                    <div class="skill-tags">
+                        <span class="stag">TestKnot</span>
+                        <span class="stag">Postman</span>
+                        <span class="stag">Swagger</span>
+                        <span class="stag">DocuSign</span>
+                        <span class="stag">Syncfusion Editor</span>
+                        <span class="stag">Jira</span>
+                        <span class="stag">Azure DevOps</span>
+                        <span class="stag">Razorpay</span>
+                    </div>
+                    <div class="skill-card-accent"></div>
+                </div>
+                <div class="skill-card reveal">
+                    <span class="skill-card-icon">⚙️</span>
+                    <h3>Technical Stack</h3>
+                    <div class="skill-tags">
+                        <span class="stag">MongoDB</span>
+                        <span class="stag">SQL</span>
+                        <span class="stag">XPath Strategies</span>
+                        <span class="stag">Python</span>
+                        <span class="stag">OWASP ZAP</span>
+                        <span class="stag">Security Testing</span>
+                        <span class="stag">RBAC</span>
+                    </div>
+                    <div class="skill-card-accent"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+        <div class="section-header reveal">
+            <span class="section-num">03</span>
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="exp-item reveal" id="exp1">
+            <div class="exp-header" onclick="toggleExp('exp1')">
+                <div>
+                    <div class="exp-title">Associate QA Engineer</div>
+                    <div class="exp-company">// SYNOVERGE TECHNOLOGIES PVT. LTD.</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:1.5rem;">
+                    <div class="exp-meta">
+                        <div class="exp-date">MAR 2025 – PRESENT</div>
+                        <div class="exp-badge">current</div>
+                    </div>
+                    <div class="exp-toggle">+</div>
+                </div>
+            </div>
+            <div class="exp-body open" id="exp1-body">
+                <div class="project-block">
+                    <div class="proj-name">Trade & Supply-Chain Automation</div>
+                    <p class="proj-desc">Full lifecycle verification of a digital supply chain platform, focusing on document management and security.</p>
+                    <ul class="proj-points">
+                        <li>Verified document lifecycle: creation, sending, receiving, and status updates.</li>
+                        <li>Validated <strong>DocuSign</strong> for e-signatures and notification channels (WhatsApp, Slack, Teams).</li>
+                        <li>Tested data reconciliation and <strong>Syncfusion Document Editor</strong> functionalities using <strong>MongoDB</strong>.</li>
+                        <li>Ensured robust security via User/Role-Based Access Control (RBAC).</li>
+                    </ul>
+                    <div class="proj-tags">
+                        <span class="ptag">Supply Chain</span>
+                        <span class="ptag">DocuSign</span>
+                        <span class="ptag">MongoDB</span>
+                        <span class="ptag">RBAC</span>
+                    </div>
+                </div>
+                <div class="project-block">
+                    <div class="proj-name">
+                        SurveySides.com
+                        <a href="https://surveysides.com/" target="_blank" class="proj-link">↗ live</a>
+                    </div>
+                    <p class="proj-desc">Led manual and API testing for this digital survey platform.</p>
+                    <ul class="proj-points">
+                        <li>Validated <strong>Razorpay</strong> payment gateway integration (Net Banking, Cards, UPI).</li>
+                        <li>Performed API testing using <strong>Postman</strong> and <strong>Swagger</strong> to ensure endpoint reliability.</li>
+                    </ul>
+                    <div class="proj-tags">
+                        <span class="ptag">API Testing</span>
+                        <span class="ptag">Payments</span>
+                        <span class="ptag">Postman</span>
+                        <span class="ptag">Razorpay</span>
+                    </div>
+                </div>
+                <div class="project-block">
+                    <div class="proj-name">AI Audio Mobile App</div>
+                    <p class="proj-desc">Comprehensive mobile testing for an intelligent audio recording application on iOS and Android.</p>
+                    <ul class="proj-points">
+                        <li>Tested core AI features including <strong>mood detection</strong>, transcription, and auto-summarization.</li>
+                        <li>Verified automated reminder systems and cross-device synchronization.</li>
+                    </ul>
+                    <div class="proj-tags">
+                        <span class="ptag">Mobile Testing</span>
+                        <span class="ptag">iOS</span>
+                        <span class="ptag">Android</span>
+                        <span class="ptag">AI/ML</span>
+                    </div>
+                </div>
+                <div class="project-block">
+                    <div class="proj-name">
+                        TestKnot Automation Framework
+                        <a href="https://testknot.com/" target="_blank" class="proj-link">↗ tool</a>
+                    </div>
+                    <p class="proj-desc">Designed and implemented a custom automation framework for streamlined regression testing.</p>
+                    <ul class="proj-points">
+                        <li>Utilized <strong>TestKnot</strong> to create scalable test scripts and custom <strong>XPaths</strong>.</li>
+                        <li>Streamlined regression testing to significantly reduce manual effort.</li>
+                    </ul>
+                    <div class="proj-tags">
+                        <span class="ptag">Automation</span>
+                        <span class="ptag">TestKnot</span>
+                        <span class="ptag">XPath</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+        <div class="section-header reveal">
+            <span class="section-num">04</span>
+            <h2 class="section-title">Education</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="edu-card reveal">
+            <div>
+                <div class="edu-degree">B.Tech in Computer Science & Engineering</div>
+                <div class="edu-uni">// PARUL UNIVERSITY, VADODARA</div>
+            </div>
+            <div class="edu-right">
+                <div class="edu-date">2021 – 2025</div>
+                <div class="cgpa-badge">CGPA: 7.17</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <div class="contact-section">
+        <section class="section" id="contact">
+            <div class="section-header reveal">
+                <span class="section-num">05</span>
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-intro reveal">
+                    <h3>Let's work<br>together.</h3>
+                    <p style="margin-top: 1rem;">Open to new opportunities, collaborations, and interesting QA challenges. Drop me a line — I'd love to connect.</p>
+                </div>
+                <div class="contact-links reveal">
+                    <a href="mailto:virajpansuriya72@gmail.com" class="contact-link-item">
+                        <div class="contact-icon">✉</div>
+                        <div>
+                            <div class="contact-info-key">email</div>
+                            <div class="contact-info-val">virajpansuriya72@gmail.com</div>
+                        </div>
+                    </a>
+                    <a href="tel:+918401428606" class="contact-link-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <div class="contact-info-key">phone</div>
+                            <div class="contact-info-val">(+91) 8401428606</div>
+                        </div>
+                    </a>
+                    <div class="contact-link-item" style="cursor: default;">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <div class="contact-info-key">location</div>
+                            <div class="contact-info-val">Ahmedabad, Gujarat, India</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">VP<span style="color:var(--accent)">.</span>portfolio</div>
+        <div class="footer-text">© 2026 Viraj Pansuriya. All rights reserved.</div>
+    </footer>
+
+    <script>
+        // Custom cursor
+        const cursor = document.getElementById('cursor');
+        const cursorRing = document.getElementById('cursorRing');
+
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursor.style.left = mouseX + 'px';
+            cursor.style.top = mouseY + 'px';
+        });
+
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.12;
+            ringY += (mouseY - ringY) * 0.12;
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        document.querySelectorAll('a, button, .exp-header, .hamburger, .stag').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.classList.add('hovered');
+                cursorRing.classList.add('hovered');
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hovered');
+                cursorRing.classList.remove('hovered');
+            });
+        });
+
+        // Progress bar
+        const progressBar = document.getElementById('progressBar');
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            progressBar.style.width = progress + '%';
+        });
+
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, 0);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // Staggered reveal for sibling elements
+        document.querySelectorAll('.skills-container').forEach(container => {
+            const cards = container.querySelectorAll('.reveal');
+            cards.forEach((card, i) => {
+                card.style.transitionDelay = `${i * 0.12}s`;
+            });
+        });
+
+        // Accordion experience
+        function toggleExp(id) {
+            const item = document.getElementById(id);
+            const body = document.getElementById(id + '-body');
+            item.classList.toggle('open');
+            body.classList.toggle('open');
+        }
+
+        // Mobile menu
+        function openMobileMenu() {
+            document.getElementById('mobileMenu').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.style.background = 'rgba(10, 10, 15, 0.92)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 15, 0.7)';
+            }
+        });
+
+        // Typing effect for hero
+        const heroDesc = document.querySelector('.hero-desc');
+        if (heroDesc) {
+            heroDesc.style.opacity = '0';
+            setTimeout(() => { heroDesc.style.opacity = '1'; }, 800);
+        }
+    </script>
+</body>
+</html>
