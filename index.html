@@ -4,18 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Viraj Pansuriya | QA Engineer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #080710;
-            --surface: rgba(18, 17, 30, 0.6);
-            --border: rgba(255, 255, 255, 0.06);
-            --border-hover: rgba(255, 255, 255, 0.15);
+            --bg: #0a0a0f;
+            --surface: #111118;
+            --surface2: #18181f;
+            --border: rgba(255,255,255,0.07);
             --accent: #00e5ff;
-            --accent2: #b538ff;
-            --text: #ffffff;
-            --text-dim: #888899;
-            --text-mid: #c0c0d0;
+            --accent2: #7c3aed;
+            --accent3: #f59e0b;
+            --text: #e8e8f0;
+            --text-dim: #6b6b80;
+            --text-mid: #a0a0b8;
+            --green: #22c55e;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -23,72 +25,13 @@
         html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            background-image: 
-                radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.12), transparent 40%),
-                radial-gradient(circle at 100% 20%, rgba(168, 85, 247, 0.12), transparent 40%),
-                radial-gradient(circle at 50% 100%, rgba(236, 72, 153, 0.12), transparent 40%);
-            background-attachment: fixed;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
             color: var(--text);
             overflow-x: hidden;
             cursor: none;
         }
 
-        /* GLASSMORPHISM & BENTO UTILITIES */
-        .glass-card {
-            background: var(--surface);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-        .bento-layout {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 6rem 5%;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-        .micro-skills-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
-        }
-        .main-bento-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-        }
-        .glass-card:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
-        }
-        
-        /* Inner subtle glow for glass cards */
-        .glass-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            opacity: 0.5;
-        }
-
-        .bento-grid {
-            display: grid;
-            gap: 1.5rem;
-        }
-        
         /* CUSTOM CURSOR */
         .cursor {
             position: fixed;
@@ -273,7 +216,7 @@
         }
 
         .hero h1 {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Playfair Display', serif;
             font-size: clamp(3.5rem, 8vw, 7rem);
             font-weight: 800;
             line-height: 0.95;
@@ -378,7 +321,7 @@
         }
 
         .stat-num {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Playfair Display', serif;
             font-size: 2.5rem;
             font-weight: 800;
             color: var(--accent);
@@ -428,7 +371,11 @@
         }
 
         /* SECTIONS */
-
+        .section {
+            padding: 6rem 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
 
         .section-header {
             display: flex;
@@ -445,7 +392,7 @@
         }
 
         .section-title {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Playfair Display', serif;
             font-size: clamp(1.8rem, 3vw, 2.5rem);
             font-weight: 800;
             letter-spacing: -0.02em;
@@ -461,9 +408,9 @@
         /* ABOUT */
         .about-grid {
             display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 2rem;
-            align-items: stretch;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
         }
 
         .about-text p {
@@ -479,7 +426,10 @@
         }
 
         .about-card {
-            
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
             position: relative;
             overflow: hidden;
         }
@@ -546,7 +496,10 @@
         }
 
         .skill-card {
-            
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
             position: relative;
             overflow: hidden;
             transition: border-color 0.3s, transform 0.3s;
@@ -564,7 +517,7 @@
         }
 
         .skill-card h3 {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Playfair Display', serif;
             font-size: 1rem;
             font-weight: 700;
             margin-bottom: 1.2rem;
@@ -578,7 +531,7 @@
         }
 
         .stag {
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--surface2);
             border: 1px solid var(--border);
             color: var(--text-mid);
             font-family: 'Space Mono', monospace;
@@ -606,7 +559,9 @@
 
         /* EXPERIENCE */
         .exp-item {
-            
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
             margin-bottom: 2rem;
             overflow: hidden;
             transition: border-color 0.3s;
@@ -627,7 +582,7 @@
         .exp-header:hover { background: rgba(255, 255, 255, 0.02); }
 
         .exp-title {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Playfair Display', serif;
             font-size: 1.2rem;
             font-weight: 700;
             margin-bottom: 0.25rem;
@@ -691,110 +646,6 @@
 
         .exp-body.open { max-height: 1200px; }
 
-        
-        .project-thumbnail {
-            height: 180px;
-            border-radius: 12px;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(168, 85, 247, 0.3), rgba(236, 72, 153, 0.3));
-            position: relative;
-            overflow: hidden;
-        }
-        .project-thumbnail::after {
-            content: 'NO IMAGE PROVIDED';
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-            font-family: 'Space Mono', monospace;
-            color: rgba(255,255,255,0.4);
-            letter-spacing: 0.1em;
-        }
-        .glass-card h3 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-        .glass-card p {
-            color: var(--text-dim);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 1rem;
-            flex-grow: 1;
-        }
-        .tag-row {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-            font-size: 0.8rem;
-            color: var(--text-mid);
-            font-style: italic;
-            margin-bottom: 1.5rem;
-        }
-        .view-project {
-            font-family: 'Outfit', sans-serif;
-            font-weight: 600;
-            color: var(--text);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.2rem;
-            font-size: 0.9rem;
-        }
-        .view-project:hover { color: var(--accent); }
-        .hero-bento {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 3rem 4rem;
-        }
-        .avatar-placeholder {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: var(--surface);
-            border: 2px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            text-align: center;
-            flex-shrink: 0;
-            margin-bottom: 1rem;
-        }
-        .hero-bento-content h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 1rem;
-        }
-        .hero-bento-content p {
-            font-size: 1.2rem;
-            color: var(--text-mid);
-            max-width: 600px;
-            margin: 0;
-        }
-        
-        .micro-skill { padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-        .micro-skill .icon { font-size: 1.8rem; }
-        .micro-skill .title { font-weight: 700; font-size: 1.1rem; }
-        
-        @media (max-width: 1000px) {
-            .main-bento-grid { grid-template-columns: repeat(2, 1fr); }
-            .micro-skills-grid { grid-template-columns: repeat(2, 1fr); }
-            .hero-bento { flex-direction: column; text-align: center; padding: 2.5rem; }
-        }
-        @media (max-width: 600px) {
-            .main-bento-grid { grid-template-columns: 1fr; }
-            .micro-skills-grid { grid-template-columns: 1fr; }
-            .hero-bento-content h1 { font-size: 2.5rem; }
-        }
-
         .project-block {
             padding: 1.5rem 2rem;
             border-bottom: 1px solid var(--border);
@@ -803,7 +654,7 @@
         .project-block:last-child { border-bottom: none; }
 
         .proj-name {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Playfair Display', serif;
             font-size: 0.95rem;
             font-weight: 700;
             display: flex;
@@ -862,7 +713,7 @@
         }
 
         .ptag {
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--surface2);
             border: 1px solid var(--border);
             color: var(--text-dim);
             font-family: 'Space Mono', monospace;
@@ -874,7 +725,10 @@
 
         /* EDUCATION */
         .edu-card {
-            
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -894,7 +748,7 @@
         }
 
         .edu-degree {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Playfair Display', serif;
             font-size: 1.1rem;
             font-weight: 700;
             margin-bottom: 0.4rem;
@@ -934,12 +788,12 @@
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            align-items: stretch;
+            gap: 4rem;
+            align-items: start;
         }
 
         .contact-intro h3 {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Playfair Display', serif;
             font-size: 1.8rem;
             font-weight: 800;
             margin-bottom: 1rem;
@@ -963,7 +817,9 @@
             align-items: center;
             gap: 1rem;
             padding: 1.2rem 1.5rem;
-            
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
             text-decoration: none;
             transition: all 0.3s;
             group: true;
@@ -1081,7 +937,7 @@
         }
 
         @media (max-width: 900px) {
-            .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
             .skills-container { grid-template-columns: 1fr 1fr; }
             .hero-stats { display: none; }
             .nav-links { display: none; }
@@ -1114,7 +970,7 @@
         .mobile-menu.open { transform: translateX(0); }
 
         .mobile-menu a {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Playfair Display', serif;
             font-size: 2.5rem;
             font-weight: 800;
             color: var(--text);
@@ -1158,7 +1014,11 @@
     <nav id="navbar">
         <div class="logo">VP<span>.</span>portfolio</div>
         <ul class="nav-links">
-            <li><a href="mailto:virajpansuriya72@gmail.com" style="border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 50px;">Hire me</a></li>
+            <li><a href="#about">about</a></li>
+            <li><a href="#skills">skills</a></li>
+            <li><a href="#experience">experience</a></li>
+            <li><a href="#education">education</a></li>
+            <li><a href="#contact">contact</a></li>
         </ul>
         <div class="nav-status">
             <span class="status-dot"></span>
@@ -1169,39 +1029,70 @@
         </div>
     </nav>
 
-    <!-- BENTO LAYOUT -->
-    <div class="bento-layout">
-        
-        <!-- HERO CARD -->
-        <div class="glass-card hero-bento reveal">
-            <div class="hero-bento-content">
-                <h1>Hello, I'm Viraj.<br>I craft reliable, scalable<br>testing frameworks.</h1>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-grid-bg"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-glow-2"></div>
+
+        <div class="hero-label">QA Engineer · Ahmedabad, Gujarat</div>
+        <h1>
+            <span class="name-line">Viraj</span>
+            <span class="name-line highlight">Pansuriya</span>
+        </h1>
+        <p class="hero-desc">
+            Automation & Manual Testing Specialist. Building robust testing frameworks and ensuring software quality at every layer — from API to mobile.
+        </p>
+        <div class="hero-cta">
+            <a href="#contact" class="btn-primary"><span>Get in touch</span></a>
+            <a href="#experience" class="btn-outline">View work</a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-num">3+</div>
+                <div class="stat-label">Projects</div>
             </div>
-            <div style="display: flex; flex-direction: column; align-items: center;">
-                <div class="avatar-placeholder">Drop Image Here</div>
-                <span style="font-size: 0.85rem; color: var(--text-dim);">QA Engineer</span>
+            <div class="stat-item">
+                <div class="stat-num">B.Tech</div>
+                <div class="stat-label">Computer Science</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">7.17</div>
+                <div class="stat-label">CGPA</div>
             </div>
         </div>
 
-        <!-- MICRO SKILLS ROW -->
-        <div class="micro-skills-grid">
-            <div class="glass-card micro-skill reveal" style="transition-delay: 0.1s;">
-                <span class="icon">🧪</span>
-                <span class="title">Manual Testing</span>
-            </div>
-            <div class="glass-card micro-skill reveal" style="transition-delay: 0.2s;">
-                <span class="icon">⚙️</span>
-                <span class="title">Automation</span>
-            </div>
-            <div class="glass-card micro-skill reveal" style="transition-delay: 0.3s;">
-                <span class="icon">🌐</span>
-                <span class="title">API Testing</span>
+        <div class="scroll-indicator">
+            <span>scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+        <div class="section-header reveal">
+            <span class="section-num">01</span>
+            <h2 class="section-title">About Me</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p>
+                    Quality-focused QA Engineer based in <strong>Ahmedabad, Gujarat</strong>. I specialize in end-to-end manual testing, test automation, and validating complex enterprise workflows.
+                </p>
+                <p>
+                    My expertise spans <strong>Supply Chain Automation</strong>, ensuring data integrity and security, as well as web and mobile applications involving <strong>payment gateways (Razorpay)</strong> and <strong>AI features</strong>.
+                </p>
+                <p>
+                    I'm passionate about building robust testing frameworks using <strong>TestKnot</strong> and ensuring reliability through rigorous API and integration testing.
+                </p>
             </div>
             <div class="about-card reveal">
                 <div class="about-card-title">// quick.info</div>
                 <div class="info-row">
                     <span class="info-key">ROLE</span>
-                    <span class="info-val">Associate QA Engineer</span>
+                    <span class="info-val">QA Engineer</span>
                 </div>
                 <div class="info-row">
                     <span class="info-key">COMPANY</span>
@@ -1279,51 +1170,153 @@
         </section>
     </div>
 
-            <!-- Project 3 -->
-            <div class="glass-card reveal" style="transition-delay: 0.3s;">
-                <div style="font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--text-dim); margin-bottom: 1rem;">03 Project</div>
-                <div class="project-thumbnail"></div>
-                <h3>AI Audio App</h3>
-                <div class="tag-row">iOS | Android | AI/ML</div>
-                <p>Comprehensive mobile testing for an intelligent audio application, verifying mood detection and auto-summarization.</p>
-                <a href="#" class="view-project">[View Project]</a>
-            </div>
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+        <div class="section-header reveal">
+            <span class="section-num">03</span>
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="section-line"></div>
+        </div>
 
         <div class="exp-item reveal" id="exp1">
             <div class="exp-header" onclick="toggleExp('exp1')">
                 <div>
-                    <div class="exp-title">Associate QA Engineer</div>
+                    <div class="exp-title">QA Engineer</div>
                     <div class="exp-company">// SYNOVERGE TECHNOLOGIES PVT. LTD.</div>
                 </div>
-            </div>
-
-            <!-- Tech Stack Grid Card -->
-            <div class="glass-card reveal" style="transition-delay: 0.5s;">
-                <div style="font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--text-dim); margin-bottom: 1.5rem;">Current Tech Stack</div>
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; flex-grow: 1;">
-                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 1.5rem;">TestKnot</div>
-                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 1.5rem;">Postman</div>
-                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 1.5rem;">Python</div>
-                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 1.5rem;">MongoDB</div>
+                <div style="display:flex; align-items:center; gap:1.5rem;">
+                    <div class="exp-meta">
+                        <div class="exp-date">MAR 2025 – PRESENT</div>
+                        <div class="exp-badge">current</div>
+                    </div>
+                    <div class="exp-toggle">+</div>
                 </div>
             </div>
-
-            <!-- Contact Card -->
-            <div class="glass-card reveal" style="transition-delay: 0.6s;">
-                <div style="font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--text-dim); margin-bottom: 1rem;">Contact</div>
-                <h3 style="font-size: 2.2rem; margin-bottom: 1.5rem;">Let's Build<br>Something<br>Amazing.</h3>
-                <a href="mailto:virajpansuriya72@gmail.com" style="display: inline-block; background: #fff; color: #000; padding: 0.6rem 1.5rem; border-radius: 6px; font-weight: 700; text-decoration: none; margin-bottom: auto; max-width: max-content;">[Say Hello]</a>
-                
-                <div style="margin-top: 2rem;">
-                    <span style="font-size: 0.8rem; color: var(--text-dim); display: block; margin-bottom: 0.5rem;">Social</span>
-                    <div style="display: flex; gap: 1rem; font-size: 0.9rem;">
-                        <a href="#" style="color: #fff; text-decoration: none;">GitHub</a>
-                        <a href="#" style="color: #fff; text-decoration: none;">LinkedIn</a>
+            <div class="exp-body open" id="exp1-body">
+                <div class="project-block">
+                    <div class="proj-name">Trade & Supply-Chain Automation</div>
+                    <p class="proj-desc">Full lifecycle verification of a digital supply chain platform, focusing on document management and security.</p>
+                    <ul class="proj-points">
+                        <li>Verified document lifecycle: creation, sending, receiving, and status updates.</li>
+                        <li>Validated <strong>DocuSign</strong> for e-signatures and notification channels (WhatsApp, Slack, Teams).</li>
+                        <li>Tested data reconciliation and <strong>Syncfusion Document Editor</strong> functionalities using <strong>MongoDB</strong>.</li>
+                        <li>Ensured robust security via User/Role-Based Access Control (RBAC).</li>
+                    </ul>
+                    <div class="proj-tags">
+                        <span class="ptag">Supply Chain</span>
+                        <span class="ptag">DocuSign</span>
+                        <span class="ptag">MongoDB</span>
+                        <span class="ptag">RBAC</span>
+                    </div>
+                </div>
+                <div class="project-block">
+                    <div class="proj-name">
+                        SurveySides.com
+                        <a href="https://surveysides.com/" target="_blank" class="proj-link">↗ live</a>
+                    </div>
+                    <p class="proj-desc">Led manual and API testing for this digital survey platform.</p>
+                    <ul class="proj-points">
+                        <li>Validated <strong>Razorpay</strong> payment gateway integration (Net Banking, Cards, UPI).</li>
+                        <li>Performed API testing using <strong>Postman</strong> and <strong>Swagger</strong> to ensure endpoint reliability.</li>
+                    </ul>
+                    <div class="proj-tags">
+                        <span class="ptag">API Testing</span>
+                        <span class="ptag">Payments</span>
+                        <span class="ptag">Postman</span>
+                        <span class="ptag">Razorpay</span>
+                    </div>
+                </div>
+                <div class="project-block">
+                    <div class="proj-name">AI Audio Mobile App</div>
+                    <p class="proj-desc">Comprehensive mobile testing for an intelligent audio recording application on iOS and Android.</p>
+                    <ul class="proj-points">
+                        <li>Tested core AI features including <strong>mood detection</strong>, transcription, and auto-summarization.</li>
+                        <li>Verified automated reminder systems and cross-device synchronization.</li>
+                    </ul>
+                    <div class="proj-tags">
+                        <span class="ptag">Mobile Testing</span>
+                        <span class="ptag">iOS</span>
+                        <span class="ptag">Android</span>
+                        <span class="ptag">AI/ML</span>
+                    </div>
+                </div>
+                <div class="project-block">
+                    <div class="proj-name">
+                        TestKnot Automation Framework
+                        <a href="https://testknot.com/" target="_blank" class="proj-link">↗ tool</a>
+                    </div>
+                    <p class="proj-desc">Designed and implemented a custom automation framework for streamlined regression testing.</p>
+                    <ul class="proj-points">
+                        <li>Utilized <strong>TestKnot</strong> to create scalable test scripts and custom <strong>XPaths</strong>.</li>
+                        <li>Streamlined regression testing to significantly reduce manual effort.</li>
+                    </ul>
+                    <div class="proj-tags">
+                        <span class="ptag">Automation</span>
+                        <span class="ptag">TestKnot</span>
+                        <span class="ptag">XPath</span>
                     </div>
                 </div>
             </div>
-
         </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+        <div class="section-header reveal">
+            <span class="section-num">04</span>
+            <h2 class="section-title">Education</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="edu-card reveal">
+            <div>
+                <div class="edu-degree">B.Tech in Computer Science & Engineering</div>
+                <div class="edu-uni">// PARUL UNIVERSITY, VADODARA</div>
+            </div>
+            <div class="edu-right">
+                <div class="edu-date">2021 – 2025</div>
+                <div class="cgpa-badge">CGPA: 7.17</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <div class="contact-section">
+        <section class="section" id="contact">
+            <div class="section-header reveal">
+                <span class="section-num">05</span>
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-intro reveal">
+                    <h3>Let's work<br>together.</h3>
+                    <p style="margin-top: 1rem;">Open to new opportunities, collaborations, and interesting QA challenges. Drop me a line — I'd love to connect.</p>
+                </div>
+                <div class="contact-links reveal">
+                    <a href="mailto:virajpansuriya72@gmail.com" class="contact-link-item">
+                        <div class="contact-icon">✉</div>
+                        <div>
+                            <div class="contact-info-key">email</div>
+                            <div class="contact-info-val">virajpansuriya72@gmail.com</div>
+                        </div>
+                    </a>
+                    <a href="tel:+918401428606" class="contact-link-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <div class="contact-info-key">phone</div>
+                            <div class="contact-info-val">(+91) 8401428606</div>
+                        </div>
+                    </a>
+                    <div class="contact-link-item" style="cursor: default;">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <div class="contact-info-key">location</div>
+                            <div class="contact-info-val">Ahmedabad, Gujarat, India</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 
     <!-- FOOTER -->
